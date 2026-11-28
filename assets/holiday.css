@@ -1,0 +1,113 @@
+html[data-wm-holiday-light] {
+  --wm-bg: #fff8ed;
+  --wm-bg-2: #fff1e3;
+  --wm-bg-3: #d7efe4;
+  --wm-bg-4: #bce4d1;
+  --wm-text: #33262c;
+  --wm-text-2: #634750;
+  --wm-text-3: #795461;
+  --wm-line: #eacfc8;
+  --wm-line-2: #d39a9f;
+  --wm-link: #a32446;
+  --wm-link-hover: #78122e;
+  --wm-accent: #ad2145;
+  --wm-accent-ink: #fff;
+  --wm-scroll-track: var(--wm-bg-2);
+  --wm-scroll-thumb: #a86f7b;
+}
+
+html[data-wm-theme='holiday-dark'] {
+  --wm-bg: #13182b;
+  --wm-bg-2: #171e31;
+  --wm-bg-3: #204039;
+  --wm-bg-4: #2d5047;
+  --wm-text: #fff3dc;
+  --wm-text-2: #e2cfc1;
+  --wm-text-3: #c1aba6;
+  --wm-line: #3a4850;
+  --wm-line-2: #50645f;
+  --wm-link: #ffc879;
+  --wm-link-hover: #ffe4b5;
+  --wm-accent: #ff9fae;
+  --wm-accent-ink: #301321;
+  --wm-inverse-bg: #a43954;
+  --wm-inverse-bg-hover: #b54460;
+  --wm-scroll-thumb: #ac938b;
+}
+
+html[data-wm-holiday-light] .btn-primary {
+  background-color: #ad2145;
+  border-color: #ad2145;
+  color: #fff;
+}
+
+html[data-wm-holiday-light] .btn-primary:is(:hover, :focus-visible) {
+  background-color: #8a1837;
+  border-color: #8a1837;
+}
+
+html[data-wm-holiday-light],
+[data-wm-menu-theme='holiday-light'] {
+  --wm-holiday-trim: repeating-linear-gradient(125deg, #c63350 0 6px, #fff9ee 6px 12px, #27936d 12px 18px, #fff9ee 18px 24px);
+  --wm-holiday-trim-size: 100% 3px;
+}
+
+html[data-wm-holiday-light] #header > .container > .navbar.navbar-default {
+  background-image: var(--wm-holiday-trim);
+  background-size: var(--wm-holiday-trim-size);
+  background-position: center bottom;
+  background-repeat: repeat-x;
+}
+
+html[data-wm-holiday-light][data-wm-floating-header] #header > .container > .navbar.navbar-default {
+  background-image: var(--wm-holiday-trim), linear-gradient(175deg, var(--wm-bg-3), var(--wm-bg) 68%);
+  background-size: var(--wm-holiday-trim-size), auto;
+  background-position: center bottom, center;
+  background-repeat: repeat-x, no-repeat;
+}
+
+[data-wm-menu-theme='holiday-light'] :is(.wm-head, header.head) {
+  background-image: var(--wm-holiday-trim);
+  background-size: var(--wm-holiday-trim-size);
+  background-position: center bottom 3px;
+  background-repeat: repeat-x;
+}
+.wm-holiday-snow { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-wm-holiday-snow] #header > .container > .navbar.navbar-default {
+    position: relative;
+  }
+
+  html[data-wm-holiday-snow] .wm-holiday-snow {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    --wm-flake: #fff3de;
+    opacity: .48;
+  }
+
+  html[data-wm-holiday-light][data-wm-holiday-snow] .wm-holiday-snow {
+    --wm-flake: #3a9180;
+    opacity: .32;
+  }
+
+  html[data-wm-holiday-snow] .wm-holiday-snow > i {
+    position: absolute;
+    inset-block-start: -4px;
+    width: var(--wm-flake-size);
+    height: var(--wm-flake-size);
+    border-radius: 50%;
+    background: var(--wm-flake);
+    animation: wm-holiday-flurry var(--wm-fall-time) linear infinite;
+  }
+
+  @keyframes wm-holiday-flurry {
+    from { transform: translate(0, 0); opacity: 0; }
+    15%, 80% { opacity: 1; }
+    to { transform: translate(var(--wm-drift), var(--wm-snow-height, 76px)); opacity: 0; }
+  }
+}

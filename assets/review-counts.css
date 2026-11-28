@@ -1,0 +1,46 @@
+@font-face {
+  font-family: SkyReviewComfortaa;
+  src: url('./comfortaa.ttf') format('truetype');
+  font-display: swap;
+}
+
+.wm-review-counts {
+  display: inline-grid;
+  gap: 3px;
+  align-self: center;
+  vertical-align: middle;
+  margin-inline-start: 8px;
+  min-width: 6.4em;
+  padding: 7px 10px;
+  color: var(--wm-text, #222);
+  background: var(--wm-bg-2, #f5f7f9);
+  border: 1px solid var(--wm-line, #dce2e8);
+  border-radius: 10px;
+  font: 700 12px/1.3 SkyReviewComfortaa, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wm-review-counts-row { display: grid; grid-template-columns: 1.1em 1em minmax(2em, 1fr); align-items: center; gap: 3px; }
+.wm-review-counts-row > :first-child { text-align: center; }
+.wm-review-counts-row > :last-child { text-align: end; }
+.wm-review-counts-star { width: 1em; height: 1em; color: var(--wm-link, #2469a0); }
+.rating-full-count:has(> .wm-review-counts) { position: relative; }
+
+@media (min-width: 992px) {
+  .rating-full-count > .wm-review-counts {
+    position: absolute;
+    inset-inline-start: calc(100% + 10px);
+    inset-block-end: -3px;
+    margin: 0;
+    gap: 1px;
+    padding-block: 4px;
+  }
+}
+
+@media (max-width: 991px) {
+  .rating-full-count > .wm-review-counts {
+    grid-template-columns: repeat(5, auto);
+    gap: 5px;
+    margin: 4px 0 0;
+  }
+  .wm-review-counts-row { grid-template-columns: 1.1em 1em auto; }
+}

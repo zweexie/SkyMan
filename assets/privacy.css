@@ -1,0 +1,311 @@
+:where([data-wm-privacy]) {
+  --wm-private-avatar-filter: blur(5px);
+  --wm-private-fill: var(--wm-text-3, #718797);
+}
+
+:where([data-wm-privacy][data-wm-private-avatar='white']) { --wm-private-avatar-filter: brightness(0) invert(1); }
+:where([data-wm-privacy][data-wm-private-avatar='neutral']) { --wm-private-avatar-filter: brightness(0) invert(.58); }
+:where([data-wm-privacy][data-wm-private-avatar='blank']) { --wm-private-avatar-filter: opacity(0); }
+
+:where([data-wm-privacy]) :is(
+  :where([data-wm-private-audience="all"]) :is(
+  .user-link-photo,
+  .tc-item .avatar-photo,
+  .contact-item .avatar-photo,
+  .chat-header .avatar-photo,
+  .chat-header .media-left img,
+  .review-item-photo,
+  .profile-photo img,
+  .profile-photo:not(:has(img, .avatar-photo-profile)),
+  .avatar-photo-profile,
+  .avatar-photo,
+  .contact-item-photo,
+  .chat-message img.img-circle,
+  .wm-privacy-avatar-example
+),
+  :is(.user-link-photo, .wm-private-own-profile .profile-photo img, .wm-private-own-profile .profile-photo:not(:has(img, .avatar-photo-profile)), .wm-private-own-profile .avatar-photo-profile, .wm-private-own-profile .profile-header .avatar-photo, .wm-private-own-message .avatar-photo, .wm-private-own-message img.img-circle, .wm-private-own-avatar, .wm-privacy-avatar-example)
+) {
+  filter: var(--wm-private-avatar-filter) !important;
+  clip-path: inset(0 round 50%);
+}
+
+:where([data-wm-privacy][data-wm-private-text='blur']) :is(
+  :where([data-wm-private-audience="all"]) :is(
+  .user-link-name,
+  
+  
+  .tc-order,
+  .tc-item .media-user-name,
+  .tc-payment-number,
+  .contact-item .media-user-name,
+  .chat-header .media-user-name,
+  .chat-msg-author-link[href*='/users/'],
+  .review-item-user .media-user-name,
+  .review-item-order,
+  .profile h1 .mr4,
+  .param-item a[href*='/users/'],
+  .withdraw-box .preview .wallet,
+  
+  
+  .withdraw-box .js-combobox .dropdown-menu a,
+  .wm-wd-name,
+  .wm-wd-sub,
+  
+  
+  
+  
+  .wm-ins-score-value,
+  .wm-ins-review-author,
+  .wm-ins-review-order,
+  .wm-fin-wallet,
+  .wm-ord-id,
+  .wm-ord-buyer,
+  
+  .skyman-account,
+  .media-user-name,
+  .chat a[href*='/users/'],
+  .chat-full a[href*='/users/'],
+  .chat-msg-text a[href*='/users/'],
+  .chat-msg-text a[href*='/orders/'],
+  .wm-card-orders,
+  .wm-pal-title,
+  .wm-find-name,
+  .wm-account,
+  .wm-note .wm-row-name,
+  .wm-auto-log-row .wm-row-name,
+  .wm-privacy-text-example
+),
+  :where([data-wm-private-amounts]) :is(.badge-balance, .balances-value, .wm-qb-value, .tc-finance .tc-price, .orders-table .tc-item > .tc-price, .wm-private-own-profile .offer .tc-price, .withdraw-box .preview .amount-int, .withdraw-box .preview .amount-ext, .withdraw-box .currency-box .filter-option, .wm-wd-recent-sum, .wm-ins-metric-value, .wm-ins-pick, .wm-fin-amount, .wm-fin-found, .wm-ord-sum, .wm-ord-summary-text, .wm-privacy-amount-example),
+  :is(.user-link-name, .wm-account, .skyman-account, .wm-private-own-name, .wm-private-own-profile .profile h1 .mr4, .tc-payment-number, .withdraw-box .preview .wallet, .wm-wd-name, .wm-wd-sub, .wm-ins-score-value, .wm-fin-wallet, .wm-privacy-text-example)
+),
+:where([data-wm-privacy][data-wm-private-text='blur']) :is(
+  .withdraw-box input[name='wallet'],
+  :where([data-wm-private-amounts]) .withdraw-box :is(input[name='amount_int'], input[name='amount_ext']),
+  :where([data-wm-private-audience='all']) .wm-note :is(.form-control, .wm-area)
+) {
+  filter: blur(0.38em);
+  clip-path: inset(0 round 5px);
+}
+
+:where([data-wm-privacy][data-wm-private-text='questions']) { --wm-private-glyphs: '??????'; }
+:where([data-wm-privacy][data-wm-private-text='dots']) { --wm-private-glyphs: '••••••'; }
+:where([data-wm-privacy][data-wm-private-text='bar']) { --wm-private-glyphs: ''; }
+:where([data-wm-privacy]:is([data-wm-private-text='questions'], [data-wm-private-text='dots'], [data-wm-private-text='bar'])) {
+  & :is(
+  :where([data-wm-private-audience="all"]) :is(
+  .user-link-name,
+  
+  
+  .tc-order:not(.orders-table .tc-item > .tc-order),
+  .orders-table .tc-item > .tc-order > .wm-private-cell-text,
+  .tc-item .media-user-name,
+  .tc-payment-number,
+  .contact-item .media-user-name,
+  .chat-header .media-user-name,
+  .chat-msg-author-link[href*='/users/'],
+  .review-item-user .media-user-name,
+  .review-item-order,
+  .profile h1 .mr4,
+  .param-item a[href*='/users/'],
+  .withdraw-box .preview .wallet,
+  
+  
+  .withdraw-box .js-combobox .dropdown-menu a,
+  .wm-wd-name,
+  .wm-wd-sub,
+  
+  
+  
+  
+  .wm-ins-score-value,
+  .wm-ins-review-author,
+  .wm-ins-review-order,
+  .wm-fin-wallet,
+  .wm-ord-id,
+  .wm-ord-buyer,
+  
+  .skyman-account,
+  .media-user-name,
+  .chat a[href*='/users/'],
+  .chat-full a[href*='/users/'],
+  .chat-msg-text a[href*='/users/'],
+  .chat-msg-text a[href*='/orders/'],
+  .wm-card-orders,
+  .wm-pal-title,
+  .wm-find-name,
+  .wm-account,
+  .wm-note .wm-row-name,
+  .wm-auto-log-row .wm-row-name,
+  .wm-privacy-text-example
+),
+  :where([data-wm-private-amounts]) :is(.badge-balance, .balances-value, .wm-qb-value, .tc-finance .tc-price, .orders-table .tc-item > .tc-price > .wm-private-cell-text, .wm-private-own-profile .offer .tc-price, .withdraw-box .preview .amount-int, .withdraw-box .preview .amount-ext, .withdraw-box .currency-box .filter-option, .wm-wd-recent-sum, .wm-ins-metric-value, .wm-ins-pick, .wm-fin-amount, .wm-fin-found, .wm-ord-sum, .wm-ord-summary-text, .wm-privacy-amount-example),
+  :is(.user-link-name, .wm-account, .skyman-account, .wm-private-own-name, .wm-private-own-profile .profile h1 .mr4, .tc-payment-number, .withdraw-box .preview .wallet, .wm-wd-name, .wm-wd-sub, .wm-ins-score-value, .wm-fin-wallet, .wm-privacy-text-example)
+) {
+    visibility: hidden !important;
+    position: relative;
+    user-select: none;
+  }
+  & :is(
+  :where([data-wm-private-audience="all"]) :is(
+  .user-link-name,
+  
+  
+  .tc-order:not(.orders-table .tc-item > .tc-order),
+  .orders-table .tc-item > .tc-order > .wm-private-cell-text,
+  .tc-item .media-user-name,
+  .tc-payment-number,
+  .contact-item .media-user-name,
+  .chat-header .media-user-name,
+  .chat-msg-author-link[href*='/users/'],
+  .review-item-user .media-user-name,
+  .review-item-order,
+  .profile h1 .mr4,
+  .param-item a[href*='/users/'],
+  .withdraw-box .preview .wallet,
+  
+  
+  .withdraw-box .js-combobox .dropdown-menu a,
+  .wm-wd-name,
+  .wm-wd-sub,
+  
+  
+  
+  
+  .wm-ins-score-value,
+  .wm-ins-review-author,
+  .wm-ins-review-order,
+  .wm-fin-wallet,
+  .wm-ord-id,
+  .wm-ord-buyer,
+  
+  .skyman-account,
+  .media-user-name,
+  .chat a[href*='/users/'],
+  .chat-full a[href*='/users/'],
+  .chat-msg-text a[href*='/users/'],
+  .chat-msg-text a[href*='/orders/'],
+  .wm-card-orders,
+  .wm-pal-title,
+  .wm-find-name,
+  .wm-account,
+  .wm-note .wm-row-name,
+  .wm-auto-log-row .wm-row-name,
+  .wm-privacy-text-example
+),
+  :where([data-wm-private-amounts]) :is(.badge-balance, .balances-value, .wm-qb-value, .tc-finance .tc-price, .orders-table .tc-item > .tc-price > .wm-private-cell-text, .wm-private-own-profile .offer .tc-price, .withdraw-box .preview .amount-int, .withdraw-box .preview .amount-ext, .withdraw-box .currency-box .filter-option, .wm-wd-recent-sum, .wm-ins-metric-value, .wm-ins-pick, .wm-fin-amount, .wm-fin-found, .wm-ord-sum, .wm-ord-summary-text, .wm-privacy-amount-example),
+  :is(.user-link-name, .wm-account, .skyman-account, .wm-private-own-name, .wm-private-own-profile .profile h1 .mr4, .tc-payment-number, .withdraw-box .preview .wallet, .wm-wd-name, .wm-wd-sub, .wm-ins-score-value, .wm-fin-wallet, .wm-privacy-text-example)
+)::after {
+    content: var(--wm-private-glyphs);
+    visibility: visible;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+    color: var(--wm-text-2, #536674);
+  }
+  & :is(
+  .withdraw-box input[name='wallet'],
+  :where([data-wm-private-amounts]) .withdraw-box :is(input[name='amount_int'], input[name='amount_ext']),
+  :where([data-wm-private-audience='all']) .wm-note :is(.form-control, .wm-area)
+) {
+    -webkit-text-security: disc;
+  }
+}
+:where([data-wm-privacy][data-wm-private-text='bar']) :is(
+  :where([data-wm-private-audience="all"]) :is(
+  .user-link-name,
+  
+  
+  .tc-order:not(.orders-table .tc-item > .tc-order),
+  .orders-table .tc-item > .tc-order > .wm-private-cell-text,
+  .tc-item .media-user-name,
+  .tc-payment-number,
+  .contact-item .media-user-name,
+  .chat-header .media-user-name,
+  .chat-msg-author-link[href*='/users/'],
+  .review-item-user .media-user-name,
+  .review-item-order,
+  .profile h1 .mr4,
+  .param-item a[href*='/users/'],
+  .withdraw-box .preview .wallet,
+  
+  
+  .withdraw-box .js-combobox .dropdown-menu a,
+  .wm-wd-name,
+  .wm-wd-sub,
+  
+  
+  
+  
+  .wm-ins-score-value,
+  .wm-ins-review-author,
+  .wm-ins-review-order,
+  .wm-fin-wallet,
+  .wm-ord-id,
+  .wm-ord-buyer,
+  
+  .skyman-account,
+  .media-user-name,
+  .chat a[href*='/users/'],
+  .chat-full a[href*='/users/'],
+  .chat-msg-text a[href*='/users/'],
+  .chat-msg-text a[href*='/orders/'],
+  .wm-card-orders,
+  .wm-pal-title,
+  .wm-find-name,
+  .wm-account,
+  .wm-note .wm-row-name,
+  .wm-auto-log-row .wm-row-name,
+  .wm-privacy-text-example
+),
+  :where([data-wm-private-amounts]) :is(.badge-balance, .balances-value, .wm-qb-value, .tc-finance .tc-price, .orders-table .tc-item > .tc-price > .wm-private-cell-text, .wm-private-own-profile .offer .tc-price, .withdraw-box .preview .amount-int, .withdraw-box .preview .amount-ext, .withdraw-box .currency-box .filter-option, .wm-wd-recent-sum, .wm-ins-metric-value, .wm-ins-pick, .wm-fin-amount, .wm-fin-found, .wm-ord-sum, .wm-ord-summary-text, .wm-privacy-amount-example),
+  :is(.user-link-name, .wm-account, .skyman-account, .wm-private-own-name, .wm-private-own-profile .profile h1 .mr4, .tc-payment-number, .withdraw-box .preview .wallet, .wm-wd-name, .wm-wd-sub, .wm-ins-score-value, .wm-fin-wallet, .wm-privacy-text-example)
+)::after {
+  inset: .22em 0;
+  background: var(--wm-private-fill);
+  border-radius: 4px;
+}
+:where([data-wm-privacy][data-wm-private-text='bar']) :is(
+  .withdraw-box input[name='wallet'],
+  :where([data-wm-private-amounts]) .withdraw-box :is(input[name='amount_int'], input[name='amount_ext']),
+  :where([data-wm-private-audience='all']) .wm-note :is(.form-control, .wm-area)
+) { color: transparent !important; background: var(--wm-private-fill); }
+:where([data-wm-private-amounts]) .wm-chart-bar { opacity: .25; }
+.wm-contact-search-field { position: relative; min-width: 0; }
+.wm-contact-search-mask { display: none; }
+:where([data-wm-privacy]) .wm-contact-search-field[data-masked]:not(:focus-within) > .wm-contact-search {
+  -webkit-text-fill-color: transparent;
+}
+:where([data-wm-privacy]) .wm-contact-search-field[data-masked]:not(:focus-within) > .wm-contact-search-mask {
+  position: absolute;
+  inset: 0 29px 0 13px;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 38px;
+  font-size: 14px;
+  color: var(--wm-text, #333);
+  pointer-events: none;
+}
+
+
+/* Inline chat masks occupy only the space needed by their replacement. */
+:where([data-wm-privacy][data-wm-private-audience='all']:is([data-wm-private-text='questions'], [data-wm-private-text='dots'], [data-wm-private-text='bar']))
+.chat-msg-text a:is([href*='/users/'], [href*='/orders/']):has(> .wm-private-chat-text) {
+  & > .wm-private-chat-text { display: none; }
+  &::after { position: static; }
+}
+
+:where([data-wm-privacy][data-wm-private-audience='all'][data-wm-private-text='bar'])
+.chat-msg-text a:is([href*='/users/'], [href*='/orders/']):has(> .wm-private-chat-text)::after {
+  display: inline-block;
+  width: 6ch;
+  height: .7em;
+}
+/* Keep short amounts wide enough for the full mask, aligned with the price. */
+:where([data-wm-privacy]:is([data-wm-private-text='questions'], [data-wm-private-text='dots']))
+.orders-table .wm-private-cell-text::after { overflow: visible; }
+
+:where([data-wm-privacy][data-wm-private-amounts]:is([data-wm-private-text='questions'], [data-wm-private-text='dots']))
+.orders-table .tc-price > .wm-private-cell-text::after { left: auto; }

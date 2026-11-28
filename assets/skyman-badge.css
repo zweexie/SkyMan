@@ -1,0 +1,9 @@
+.wm-skyman-badge {
+  display: inline-block;
+  width: .9em;
+  height: .9em;
+  margin-inline-end: .32em;
+  vertical-align: -.17em;
+  user-select: none;
+  object-fit: contain;
+}

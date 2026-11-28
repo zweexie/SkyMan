@@ -1,0 +1,35 @@
+/* Seller cells distinguish a marketplace listing from offers on the seller's profile. */
+html[data-wm-compact-lots] .showcase-table a.tc-item:has(> .tc-user),
+html[data-wm-compact-lots] .showcase-table a.tc-item:has(> .tc-user) > div {
+  height: auto !important;
+}
+
+html[data-wm-compact-lots] .showcase-table a.tc-item:has(> .tc-user) > div {
+  padding-block: 5px !important;
+}
+
+html[data-wm-compact-lots] .showcase-table a.tc-item > .tc-user :is(.avatar-photo, .avatar-placeholder) {
+  width: 30px;
+  height: 30px;
+}
+
+html[data-wm-compact-lots] .showcase-table a.tc-item > .tc-user :is(.media-user-name, .media-user-info, .media-user-reviews) {
+  line-height: 1.1;
+}
+
+html[data-wm-compact-lots] .showcase-table a.tc-item:has(> .tc-user) > .tc-price {
+  white-space: nowrap;
+}
+
+html[data-wm-compact-lots] .showcase-table a.tc-item:has(> .tc-user) > .tc-price:has(> .sc-offer-icons > i) > div:first-child {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+html[data-wm-compact-lots] .showcase-table a.tc-item:has(> .tc-user) > .tc-price > .sc-offer-icons:has(> i) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  margin: 0 0 0 5px;
+}

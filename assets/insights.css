@@ -1,0 +1,303 @@
+.wm-ins {
+  --ins-ink: var(--wm-text, #1f2126);
+  --ins-muted: var(--wm-text-2, #6b6e75);
+  --ins-line: var(--wm-line, #e5e5e5);
+  --ins-surface: var(--wm-bg, #fff);
+  --ins-soft: var(--wm-bg-3, #f4f5f7);
+  --ins-accent: var(--wm-link, #2f78c4);
+  --ins-bad: var(--wm-bad, #d93025);
+  margin: 0 0 28px;
+  padding: 18px 20px 20px;
+  border-radius: 14px;
+  background: var(--ins-soft);
+  color: var(--ins-ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.wm-ins * {
+  box-sizing: border-box;
+}
+
+.wm-ins [hidden] {
+  display: none !important;
+}
+
+.wm-ins :is(svg, .wm-svg-icon) {
+  display: block;
+}
+
+.wm-ins-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wm-ins-status {
+  margin-left: auto;
+  color: var(--ins-muted);
+  font-size: 14px;
+  text-align: right;
+}
+
+.wm-ins-bad {
+  color: var(--ins-bad);
+}
+
+.wm-ins-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ins-muted);
+  cursor: pointer;
+}
+
+.wm-ins-icon :is(svg, .wm-svg-icon) {
+  width: 19px;
+  height: 19px;
+}
+
+.wm-ins-icon:hover:not(:disabled) {
+  background: var(--ins-surface);
+  color: var(--ins-ink);
+}
+
+.wm-ins-icon:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.wm-ins-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.wm-ins-seg-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ins-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wm-ins-seg-btn:hover {
+  color: var(--ins-ink);
+}
+
+.wm-ins-seg-btn[aria-selected='true'] {
+  background: var(--ins-ink);
+  color: var(--ins-surface);
+}
+
+.wm-ins-body {
+  margin-top: 14px;
+}
+
+.wm-ins-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wm-ins-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wm-ins-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--ins-surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.wm-ins-metric-link:hover {
+  color: inherit;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--ins-accent);
+}
+
+.wm-ins-metric-label {
+  color: var(--ins-muted);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wm-ins-metric-value {
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wm-ins-metric-sub {
+  color: var(--ins-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-ins a.wm-ins-metric,
+.wm-ins a.wm-ins-metric:hover,
+.wm-ins a.wm-ins-metric:focus {
+  background: var(--ins-surface);
+  color: var(--ins-ink);
+  text-decoration: none;
+}
+
+.wm-chart-wrap {
+  padding: 12px 14px 10px;
+  border-radius: 11px;
+  background: var(--ins-surface);
+}
+
+.wm-chart {
+  width: 100%;
+  height: 120px;
+  overflow: visible;
+}
+
+.wm-chart-axis {
+  stroke: var(--ins-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.wm-chart-bar {
+  fill: var(--ins-accent);
+  opacity: 0.8;
+}
+
+.wm-chart-bar.wm-chart-active {
+  opacity: 1;
+}
+
+.wm-chart-hit {
+  fill: transparent;
+  cursor: default;
+}
+
+.wm-chart-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--ins-muted);
+  font-size: 13px;
+}
+
+.wm-ins-pick {
+  min-height: 22px;
+  margin-top: -8px;
+  color: var(--ins-muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-ins-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wm-ins-chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--ins-surface);
+  color: var(--ins-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wm-ins-chip[aria-pressed='true'] {
+  background: var(--ins-ink);
+  color: var(--ins-surface);
+}
+
+.wm-ins :is(.wm-ord-copy, .wm-ins-more):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ins-surface), var(--ins-accent) 10%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wm-ins :is(button, .wm-ins-metric-link, input, select) {
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease,
+      box-shadow 150ms ease, opacity 150ms ease, scale 120ms ease;
+  }
+
+  .wm-ins button:active:not(:disabled) {
+    scale: .97;
+  }
+
+  .wm-ins .wm-chart-bar {
+    transition: fill 150ms ease, opacity 150ms ease;
+  }
+}
+
+.wm-ins-more {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ins-surface);
+  color: var(--ins-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wm-ins-seg-btn:focus-visible,
+.wm-ins-icon:focus-visible,
+.wm-ins-chip:focus-visible,
+.wm-ins-more:focus-visible,
+.wm-ins a:focus-visible {
+  outline: 2px solid var(--ins-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .wm-ins {
+    padding: 14px 14px 16px;
+    border-radius: 10px;
+  }
+
+  .wm-ins-head {
+    flex-wrap: wrap;
+  }
+
+  .wm-ins-status {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .wm-ins-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

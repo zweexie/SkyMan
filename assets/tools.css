@@ -1,0 +1,180 @@
+.wm-copy-all {
+  margin-top: 12px;
+}
+
+.wm-copy-id {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px 0 -6px 2px;
+  vertical-align: middle;
+  border-radius: 8px;
+  color: var(--wm-text-2, #666);
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.tc-item:hover .wm-copy-id,
+.wm-copy-order-header,
+.wm-copy-id:focus-visible,
+.wm-copy-id.wm-done {
+  opacity: 1;
+}
+
+.wm-copy-order-header { background: transparent; border: 1px solid var(--wm-line, #dce2e8); margin-inline-start: 9px; }
+@media (prefers-reduced-motion: no-preference) {
+  .wm-copy-id { transition: color 150ms ease, opacity 150ms ease, background-color 150ms ease, transform 150ms ease; }
+  .wm-copy-id.wm-done { transform: scale(.94); }
+}
+
+@media (hover: none) {
+  .wm-copy-id {
+    opacity: 0.7;
+  }
+}
+
+.wm-copy-id :is(svg, .wm-svg-icon) {
+  width: 16px;
+  height: 16px;
+}
+
+.wm-copy-id:hover,
+.wm-copy-id:focus-visible {
+  color: var(--wm-link, #4384d0);
+  background: rgba(128, 128, 128, 0.14);
+  outline: none;
+}
+
+.wm-copy-id.wm-done {
+  color: var(--wm-good, #1e8e3e);
+}
+
+.tc-finance .tc-price.wm-income {
+  color: var(--wm-good, #1e8e3e);
+}
+
+.wm-template {
+  flex: none;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--wm-line-2, #ccc);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wm-text, #222);
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.wm-chat-tools {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: var(--wm-text, #21262d);
+}
+
+.wm-chat-tools--composer {
+  flex: none;
+  padding: 8px 12px;
+  border-top: 1px solid var(--wm-line, #dde4ea);
+  background: var(--wm-bg, #fff);
+}
+
+.wm-chat-tools-chips,
+.wm-chat-tools-actions {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+}
+
+.wm-chat-tools--composer .wm-chat-tools-chips {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 2px;
+}
+
+.wm-chat-tools .wm-template {
+  min-height: 30px;
+  max-width: min(100%, 28ch);
+  padding: 4px 9px;
+  background: var(--wm-bg-2, #f5f7fa);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.wm-chat-tools .wm-template:hover { background: var(--wm-bg-3, #e9f0f7); }
+.wm-chat-tools .wm-template:focus-visible { outline: 2px solid var(--wm-link, #4384d0); outline-offset: -2px; }
+.wm-chat-tools .wm-template-mode[aria-pressed='true'] { border-color: var(--wm-link, #4384d0); color: var(--wm-link, #2f6db5); }
+.wm-chat-tools .wm-template-en { margin-left: 0; }
+.wm-chat-tools-actions { flex-wrap: wrap; }
+.wm-chat-tools--composer .wm-chat-tools-actions { justify-content: space-between; }
+.wm-chat-tools--sidebar .wm-chat-tools-chips { display: grid; }
+.wm-chat-tools--sidebar .wm-chat-tools-chips > button { max-width: 100%; }
+.wm-chat-tools--sidebar > h5 { margin: 0; }
+
+.wm-template:hover,
+.wm-template:focus-visible {
+  background: rgba(128, 128, 128, 0.12);
+  outline: none;
+}
+
+.wm-slash-host {
+  position: relative;
+}
+
+.wm-slash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 20;
+  max-height: 280px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--wm-bg, #fff);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
+}
+
+.wm-slash[hidden] {
+  display: none;
+}
+
+.wm-slash-item {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--wm-text, #1f2126);
+  font-size: 15px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wm-slash-active,
+.wm-slash-item:hover {
+  background: var(--wm-bg-3, #f0f1f3);
+}
+
+.wm-template.wm-template-en {
+  color: var(--wm-link, #2f6db5);
+}
+
+.wm-black-banner {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #d93025 14%, transparent);
+  color: var(--wm-bad, #d93025);
+  font-size: 15px;
+  font-weight: 600;
+}

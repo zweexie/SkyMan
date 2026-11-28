@@ -1,0 +1,64 @@
+.wm-select-wrap { min-width: 0; max-width: 100%; }
+.wm-select-wrap > select[hidden], .wm-select-list[hidden] { display: none !important; }
+.wm-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+  user-select: none;
+}
+.wm-select-trigger:disabled { opacity: .55; cursor: default; }
+.wm-select-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wm-select-caret { flex: none; display: grid; place-items: center; }
+.wm-select-caret .wm-svg-icon { width: 12px; height: 12px; }
+.wm-select-trigger[aria-expanded='true'] .wm-select-caret { transform: rotate(180deg); }
+.wm-select-list {
+  position: fixed;
+  transform-origin: 50% 20%;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface, var(--wm-bg, #fff));
+  color: var(--ink, var(--wm-text, #172c3d));
+  border: 1px solid var(--control, var(--wm-line-2, #c9d3da));
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / .28);
+  scrollbar-width: thin;
+  scrollbar-color: var(--wm-scroll-thumb, var(--wm-text-3, #8296a4)) var(--wm-scroll-track, var(--wm-bg-2, #f3f6fa));
+}
+.wm-select-option {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 8px 10px;
+  font: 600 14px/1.35 var(--wm-field-font, Arial, sans-serif);
+  color: inherit;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+}
+.wm-select-option:hover, .wm-select-option:focus-visible { background-color: var(--surface-hover, var(--wm-bg-3, #edf4fa)); }
+.wm-select-option:focus-visible {
+  outline: 2px solid var(--signal, var(--wm-link, #287cab));
+  outline-offset: -2px;
+}
+.wm-select-option[aria-selected='true'] { background-color: var(--selected, var(--wm-bg-4, #ddebf5)); font-weight: 700; }
+.wm-select-option:disabled { opacity: .5; cursor: default; }
+.wm-select-group { padding: 7px 10px 3px; color: var(--muted, var(--wm-text-2, #536e80)); font-size: 12px; font-weight: 700; }
+.wm-select-floating { z-index: 1100; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .wm-select-caret { transition: transform 160ms ease; }
+}
+
+
+.wm-bulk-fields .wm-select-trigger { min-width: 116px; }
+.wm-bulk-fields .wm-select-caret .wm-svg-icon { display: inline-block; }

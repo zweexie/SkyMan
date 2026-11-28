@@ -1,0 +1,89 @@
+html[data-wm-floating-header] #header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding-top: 9px;
+  padding-bottom: 5px;
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+html[data-wm-floating-header]:has(.content-lots-offeredit) #header {
+  position: relative;
+  top: auto;
+}
+
+html[data-wm-floating-header] #header > .container > .navbar.navbar-default {
+  --wm-capsule-surface: var(--wm-bg, #fff);
+  margin-bottom: 0;
+  padding-inline: clamp(10px, 1.4vw, 22px);
+  border: 1px solid var(--wm-line, #d6e0e7);
+  border-radius: 999px;
+  background: linear-gradient(
+    175deg,
+    color-mix(in srgb, var(--wm-capsule-surface), var(--wm-link, #387bb3) 10%) 0%,
+    var(--wm-capsule-surface) 58%,
+    color-mix(in srgb, var(--wm-capsule-surface), var(--wm-link, #387bb3) 4%) 100%
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .15), 0 3px 0 var(--wm-line, #d6e0e7),
+    0 9px 20px rgb(7 26 46 / .15);
+}
+
+html[data-wm-floating-header] #header .wm-qb {
+  margin-top: 7px;
+  border-top-color: transparent;
+}
+
+html[data-wm-floating-header][data-wm-refresh] #header .wm-qb > :is(a, button).wm-qb-link {
+  border-radius: 999px;
+  border: 1px solid var(--wm-line, #d6e0e7);
+  background: linear-gradient(
+    172deg,
+    color-mix(in srgb, var(--wm-bg-3, #f0f5f8), var(--wm-link, #387bb3) 10%),
+    var(--wm-bg, #fff)
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 2px 0 var(--wm-line, #d6e0e7);
+}
+
+html[data-wm-floating-header][data-wm-refresh] #header .wm-qb > :is(a, button).wm-qb-link:is(:hover, [aria-current='page']) {
+  border-color: color-mix(in srgb, var(--wm-link, #387bb3) 43%, var(--wm-line, #d6e0e7));
+}
+
+@media (max-width: 991px) {
+  html[data-wm-floating-header] #header > .container > .navbar.navbar-default {
+    border-radius: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-wm-floating-header][data-wm-refresh] #header .wm-qb > :is(a, button).wm-qb-link {
+    transition: border-color 170ms ease, box-shadow 170ms ease;
+  }
+  html[data-wm-floating-header] #header > .container > .navbar.navbar-default {
+    animation: wm-capsule-in 200ms ease-out;
+  }
+  @keyframes wm-capsule-in {
+    from { opacity: .6; translate: 0 -3px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+html[data-wm-hide-site-banners] :is(
+  .promo-cd .cd-container,
+  .promo-cd .cd-satellite,
+  .promo-cd .social-statistic-list,
+  .corner-cd-container,
+  .profile-cover-container:has(> .profile-cover-img:only-child),
+  .profile-cover-img
+) {
+  display: none !important;
+}
+
+html[data-wm-hide-site-banners] #content :is(.content-with-cd, .content-with-cd-wide) {
+  margin-inline-end: 0;
+}
+
+html[data-wm-hide-site-banners] .with-corner-cd .back-link a {
+  color: var(--wm-link, #4384d0);
+}

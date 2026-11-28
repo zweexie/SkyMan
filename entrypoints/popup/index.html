@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru" data-popup-loading>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SkyMan</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="head">
+      <img class="mark" src="/icons/skyman-mark.svg" alt="">
+      <span class="wordmark">SkyMan</span>
+      <a id="nick" class="nick user-link-name" target="_blank" rel="noopener" hidden></a>
+      <button type="button" id="settings" class="icon-button" aria-label="Настройки" title="Настройки">
+        <span class="popup-settings-icon" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <section id="signed-out" class="signed-out" hidden>
+      <p class="signed-out-title">Нет входа в FunPay</p>
+      <a class="primary" href="https://funpay.com/account/login" target="_blank" rel="noopener">Войти</a>
+    </section>
+
+    <main id="main">
+      <div class="tiles">
+        <a id="orders-tile" class="tile" href="https://funpay.com/orders/trade?wm_status=paid" target="_blank" rel="noopener">
+          <span id="orders" class="tile-value" data-loading aria-label="Загрузка"></span>
+          <span class="tile-label">Ждут выдачи</span>
+        </a>
+        <a id="unread-tile" class="tile" href="https://funpay.com/chat/" target="_blank" rel="noopener">
+          <span id="unread" class="tile-value" data-loading aria-label="Загрузка"></span>
+          <span class="tile-label">Непрочитанные</span>
+        </a>
+      </div>
+
+      <ul class="toggles">
+        <li class="row">
+          <div class="row-text">
+            <span class="row-label" id="raise-label">Автоподнятие</span>
+            <span class="row-note" id="raise-note" hidden></span>
+          </div>
+          <button type="button" id="retry" class="text-button" hidden>Повторить</button>
+          <button type="button" id="raise" class="switch" role="switch" aria-checked="false" aria-labelledby="raise-label"><span class="knob"></span></button>
+        </li>
+        <li class="row">
+          <div class="row-text">
+            <span class="row-label" id="auto-label">Автоответы</span>
+            <span class="row-note" id="auto-note" hidden></span>
+          </div>
+          <button type="button" id="auto" class="switch" role="switch" aria-checked="false" aria-labelledby="auto-label"><span class="knob"></span></button>
+        </li>
+        <li class="row">
+          <div class="row-text">
+            <span class="row-label" id="privacy-label">Режим приватности</span>
+          </div>
+          <button type="button" id="privacy" class="switch" role="switch" aria-checked="false" aria-labelledby="privacy-label"><span class="knob"></span></button>
+        </li>
+      </ul>
+
+      <div class="actions">
+        <a id="lots" class="action" href="https://funpay.com/" target="_blank" rel="noopener">Мои лоты</a>
+        <a class="action" href="https://funpay.com/account/balance" target="_blank" rel="noopener">Финансы</a>
+      </div>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

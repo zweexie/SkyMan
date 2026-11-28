@@ -1,0 +1,31 @@
+html[data-wm-startup=""] body {
+  visibility: hidden;
+}
+
+html > .skyman-startup-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--wm-bg, #111e2a);
+}
+
+html > .skyman-startup-screen > img {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+
+html[data-wm-startup="leaving"] > .skyman-startup-screen {
+  pointer-events: none;
+}

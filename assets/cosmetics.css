@@ -1,0 +1,44 @@
+:where([data-wm-nick-mode]) {
+  --wm-nick-a: var(--wm-nick-1);
+  --wm-nick-b: var(--wm-nick-2);
+  --wm-nick-c: var(--wm-nick-3);
+}
+
+:where([data-wm-nick-mode='solid']:not([data-wm-privacy])) :is(.wm-private-own-mention, .wm-cosmetic-nick) {
+  color: var(--wm-nick-a) !important;
+}
+
+:where([data-wm-nick-mode='gradient']) { --wm-name-gradient: linear-gradient(90deg, var(--wm-nick-a), var(--wm-nick-b)); }
+:where([data-wm-nick-mode='flow2']) {
+  --wm-name-gradient: linear-gradient(90deg, var(--wm-nick-a), var(--wm-nick-b) 25%, var(--wm-nick-a) 50%, var(--wm-nick-b) 75%, var(--wm-nick-a));
+}
+:where([data-wm-nick-mode='flow3']) {
+  --wm-name-gradient: linear-gradient(90deg, var(--wm-nick-a), var(--wm-nick-b) 16.667%, var(--wm-nick-c) 33.333%, var(--wm-nick-a) 50%, var(--wm-nick-b) 66.667%, var(--wm-nick-c) 83.333%, var(--wm-nick-a));
+}
+
+:where([data-wm-nick-mode]:not([data-wm-nick-mode='off'], [data-wm-nick-mode='solid'], [data-wm-privacy])) :is(.wm-private-own-mention, .wm-cosmetic-nick) {
+  background: var(--wm-name-gradient);
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-wm-nick-mode^='flow']:not([data-wm-privacy])) :is(.wm-private-own-mention, .wm-cosmetic-nick) {
+    background-size: 200% 100%;
+    animation: wm-nick-flow var(--wm-nick-seconds) linear infinite;
+  }
+}
+@keyframes wm-nick-flow { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+
+@media (forced-colors: active) {
+  :where([data-wm-nick-mode]) :is(.wm-private-own-mention, .wm-cosmetic-nick) {
+    background: none;
+    color: CanvasText !important;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+@property --wm-nick-1 { syntax: "<color>"; inherits: true; initial-value: #38a5fa; }
+@property --wm-nick-2 { syntax: "<color>"; inherits: true; initial-value: #a66bea; }
+@property --wm-nick-3 { syntax: "<color>"; inherits: true; initial-value: #1abb99; }
