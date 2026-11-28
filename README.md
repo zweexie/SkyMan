@@ -1,5 +1,10 @@
 # SkyMan для FunPay
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/skyman-dark.webp">
+  <img src="public/brand/skyman-light.webp" alt="SkyMan" width="260">
+</picture>
+
 SkyMan — форк Wingman.
 
 SkyMan встраивается в сам сайт FunPay и добавляет продавцу то, чего там не хватает. Не нужно держать отдельную программу или отдавать кому-то свой аккаунт.
