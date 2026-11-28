@@ -55,6 +55,10 @@ function restoreAuto(value: Record<string, unknown>, legacy: boolean) {
       : typeof defaults === 'boolean' ? boolean : typeof defaults === 'number' ? number : string;
   }
   if (!shape(fields)(settings)) throw new Error('Повреждены настройки автоответов или уведомлений');
+  if (import.meta.env.EDGE) {
+    settings.telegram = { ...DEFAULT_AUTO.telegram };
+    settings.summary = { ...DEFAULT_AUTO.summary };
+  }
   if (legacy) {
     settings.enabled = false;
     settings.away.enabled = false;

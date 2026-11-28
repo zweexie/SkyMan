@@ -867,6 +867,10 @@ export function mountAutoPanel(panel: HTMLElement, aside: HTMLElement, parts: Pa
         quietHours,
       ),
     );
+    if (import.meta.env.EDGE) {
+      notifyBody.append(notifications, work, soundSection());
+      return;
+    }
     const tg = el('section', 'wm-group');
     tg.dataset.key = 'group:telegram';
     const token = el('input', 'wm-input');
@@ -1048,7 +1052,7 @@ export function mountAutoPanel(panel: HTMLElement, aside: HTMLElement, parts: Pa
     applyMaster();
   });
 
-  telegramAccessItem.watch(() => parts.flip(notifyPanel, renderExtra));
+  if (!import.meta.env.EDGE) telegramAccessItem.watch(() => parts.flip(notifyPanel, renderExtra));
   autoSettingsItem.getValue().then((value) => {
     settings = structuredClone(withDefaults(value));
     saved = JSON.stringify(settings);

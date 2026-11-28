@@ -35,7 +35,7 @@ let sound: AutoSettings['sound'] = { order: 'system', message: 'system', money: 
 let summaryTriedAt = 0;
 
 async function notify(url: string, title: string, message: string, silent: boolean, kind: SoundKind = 'other') {
-  if (telegram.token && telegram.chatId && telegram.recipient === telegram.chatId) {
+  if (!import.meta.env.EDGE && telegram.token && telegram.chatId && telegram.recipient === telegram.chatId) {
     sendTelegram(telegram.token, telegram.chatId, 'SkyMan: есть новое событие. Откройте FunPay, чтобы посмотреть детали.', silent);
   }
   await notifyDesktop(url, title, message, silent, kind);
@@ -67,6 +67,7 @@ export function runAuto(): Promise<void> {
 
 export async function scheduleAuto() {
   const settings = withDefaults(await autoSettingsItem.getValue());
+  if (import.meta.env.EDGE) settings.summary.enabled = false;
   if (needsLoop(settings, Object.keys(await blacklistItem.getValue()).length > 0)) {
     await browser.alarms.create(AUTO_ALARM, { periodInMinutes: 0.5 });
   } else {
@@ -398,7 +399,8 @@ async function checkCompetitors(settings: AutoSettings, state: AutoState, accoun
 
 async function cycle() {
   const settings = withDefaults(await autoSettingsItem.getValue());
-  telegram = settings.telegram;
+  if (import.meta.env.EDGE) settings.summary.enabled = false;
+  if (!import.meta.env.EDGE) telegram = settings.telegram;
   sound = settings.sound;
   const blacklist = await blacklistItem.getValue();
   if (!needsLoop(settings, Object.keys(blacklist).length > 0)) {
@@ -421,7 +423,7 @@ async function cycle() {
   const checks: [string, () => Promise<void>][] = [
     ['Баланс', () => checkBalance(settings, state)],
     ['Сроки заказов', () => checkDeadlines(settings, state)],
-    ['Итоги дня', () => sendSummary(settings, state, account)],
+    ['Итоги дня', () => import.meta.env.EDGE ? Promise.resolve() : sendSummary(settings, state, account)],
     ['Конкуренты', () => checkCompetitors(settings, state, account)],
   ];
   for (const [name, check] of checks) {

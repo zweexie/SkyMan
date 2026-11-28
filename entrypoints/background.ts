@@ -94,14 +94,19 @@ export default defineBackground(() => {
       case 'reschedule':
         return reply(rescheduleRaise());
       case 'telegram-test':
+        if (import.meta.env.EDGE) return false;
         return reply(sendTelegram(message.token, message.chatId, 'SkyMan: уведомления будут приходить сюда').then((error) => ({ error })));
       case 'telegram-find':
+        if (import.meta.env.EDGE) return false;
         return reply(findTelegramChat(message.token, message.recipient));
       case 'telegram-access':
+        if (import.meta.env.EDGE) return false;
         return reply(hasTelegramAccess());
       case 'telegram-consent':
+        if (import.meta.env.EDGE) return false;
         return reply(browser.tabs.create({ url: browser.runtime.getURL('/telegram.html') }).then(() => null));
       case 'telegram-revoke':
+        if (import.meta.env.EDGE) return false;
         return reply(revokeTelegramAccess());
       case 'summary':
         return reply(loadSummary());
