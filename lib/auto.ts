@@ -36,10 +36,12 @@ let summaryTriedAt = 0;
 
 async function notify(url: string, title: string, message: string, silent: boolean, kind: SoundKind = 'other') {
   if (telegram.token && telegram.chatId && telegram.recipient === telegram.chatId) {
-    sendTelegram(telegram.token, telegram.chatId, `${title}
-${message}
-${url}`, silent);
+    sendTelegram(telegram.token, telegram.chatId, 'SkyMan: есть новое событие. Откройте FunPay, чтобы посмотреть детали.', silent);
   }
+  await notifyDesktop(url, title, message, silent, kind);
+}
+
+async function notifyDesktop(url: string, title: string, message: string, silent: boolean, kind: SoundKind = 'other') {
   const own = silent ? null : await kindSource(sound, kind).catch(() => null);
   await browser.notifications.create(url, {
     type: 'basic',
@@ -347,11 +349,13 @@ async function sendSummary(settings: AutoSettings, state: AutoState, account: Ac
     sales.filter((sale) => sale.status === 'paid'),
     reviews.map((review) => review.rating),
   );
-  const error = await sendTelegram(telegram.token, telegram.chatId, text, inQuietHours(settings));
+  const silent = inQuietHours(settings);
+  const error = await sendTelegram(telegram.token, telegram.chatId, 'SkyMan: пора посмотреть итоги дня на FunPay.', silent);
   if (error) {
     throw new Error(error);
   }
   state.summaryDay = day;
+  await notifyDesktop(`${FUNPAY_ORIGIN}/orders/trade`, 'Итоги дня SkyMan', text, silent);
 }
 
 async function checkCompetitors(settings: AutoSettings, state: AutoState, account: Account) {

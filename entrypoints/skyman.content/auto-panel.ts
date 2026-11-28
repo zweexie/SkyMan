@@ -963,13 +963,13 @@ export function mountAutoPanel(panel: HTMLElement, aside: HTMLElement, parts: Pa
       };
     });
     const connected = isConnected();
-    const summaryHint = connected ? 'Продажи, возвраты, невыданные заказы и отзывы.' : 'Приходят в Telegram. Сначала подключите его.';
+    const summaryHint = connected ? 'Краткий сигнал в Telegram. Продажи, возвраты, невыданные заказы и отзывы — в уведомлении браузера.' : 'Приходят в Telegram. Сначала подключите его.';
     const steps = el('ol', 'wm-steps');
     const first = el('li', '', 'Создайте бота у ');
     first.append(link('wm-inline-link', '@BotFather', 'https://t.me/BotFather'), ' и скопируйте его токен - длинный код из ответа.');
     steps.append(first, el('li', '', 'Разрешите отправку, вставьте токен и укажите свой ID или @username.'),
       el('li', '', 'Напишите своему боту /start в личном чате и нажмите «Найти чат».'));
-    tg.append(el('h3', 'wm-group-title', 'Telegram'), el('p', 'wm-hint', 'Те же уведомления приходят в ваш Telegram, пока открыт браузер.'));
+    tg.append(el('h3', 'wm-group-title', 'Telegram'), el('p', 'wm-hint', 'В Telegram приходят короткие сигналы. Детали видны в браузере.'));
     if (connected) {
       tg.append(chatLine, actions, fold('tg-setup', 'Токен и разрешение', false, access, token, recipient));
     } else if (telegramOpen || settings.telegram.token) {
